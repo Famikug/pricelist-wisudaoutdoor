@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daffa Photography — Fotografi Wisuda Outdoor</title>
+
+  <!-- Google Fonts: Serif Editorial, Sans Bersih, Monospace Metadata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+    /* Fallback Visual Artistik jika gambar lokal belum diletakkan di dalam folder foto/ */
+    .img-fallback {
+      background: linear-gradient(145deg, #0F2442 0%, #17345E 58%, #6E1D2B 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      color: #F5F2EC;
+      padding: 1rem;
+    }
+    .img-fallback::after {
+      content: attr(data-fallback-text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          borderRadius: {
+            none: '0px',
+            xs: '2px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tekstur Grain Kertas Analog yang Sangat Halus */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Hairline Dividers */
+    .hairline-b { border-bottom: 1px solid rgba(15, 36, 66, 0.16); }
+    .hairline-t { border-top: 1px solid rgba(15, 36, 66, 0.16); }
+    .hairline-light-b { border-bottom: 1px solid rgba(245, 242, 236, 0.18); }
+    .hairline-light-t { border-top: 1px solid rgba(245, 242, 236, 0.18); }
+
+    /* Garis Bawah Animasi Editorial */
+    .editorial-link {
+      position: relative;
+      display: inline-block;
+    }
+    .editorial-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editorial-link:hover::after {
+      transform: scaleX(0.35);
+      transform-origin: left;
+    }
+
+    /* Fallback Visual Artistik jika gambar lokal belum diletakkan di folder yang sama */
+    .img-fallback {
+      background: linear-gradient(145deg, #0F2442 0%, #17345E 58%, #6E1D2B 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      color: #F5F2EC;
+      padding: 1rem;
+    }
+    .img-fallback::after {
+      content: attr(data-fallback-text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    /* Animasi transisi gambar galeri */
+    .gallery-img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+    .gallery-item:hover .gallery-img {
+      transform: scale(1.035);
+    }
+
+    /* Input form bergaya editorial cetak (garis bawah bersih) */
+    .editorial-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(15, 36, 66, 0.28);
+      border-radius: 0;
+      padding: 0.75rem 0;
+      width: 100%;
+      color: #1E242E;
+      transition: border-color 0.25s ease;
+    }
+    .editorial-input:focus {
+      outline: none;
+      border-bottom-color: #6E1D2B;
+    }
+    .editorial-input::placeholder {
+      color: rgba(82, 91, 107, 0.55);
+    }
+
+    /* Custom Scrollbar tipis */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F5F2EC; }
+    ::-webkit-scrollbar-thumb { background: #0F2442; }
+  </style>
+</head>
+<body class="bg-ivory text-ink font-sans antialiased selection:bg-maroon selection:text-ivory overflow-x-hidden">
+
+  <!-- Overlay Grain Halus -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- 1. NAVBAR MINIMALIS STICKY -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-4 flex items-center justify-between">
+      <!-- Logo Tipografi -->
+      <a href="#beranda" class="font-serif text-2xl sm:text-[26px] font-medium tracking-tight text-navy flex items-baseline">
+        Daffa Photography<span class="text-maroon font-serif text-3xl leading-none ml-0.5">.</span>
+      </a>
+
+      <!-- Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-[13px] tracking-wide text-ink-muted font-medium">
+        <a href="#galeri" class="hover:text-navy transition-colors">Galeri</a>
+        <a href="#pendekatan" class="hover:text-navy transition-colors">Pendekatan</a>
+        <a href="#paket" class="hover:text-navy transition-colors">Daftar Harga</a>
+        <a href="#ketentuan" class="hover:text-navy transition-colors">Ketentuan</a>
+      </nav>
+
+      <!-- Tombol Booking + Hamburger Mobile -->
+      <div class="flex items-center gap-4">
+        <a href="#booking" class="inline-flex items-center justify-center px-4 py-2 text-[12px] font-mono uppercase tracking-wider bg-navy text-ivory hover:bg-maroon transition-colors rounded-xs">
+          Booking
+        </a>
+        <button id="menu-toggle" class="md:hidden p-2 text-navy focus:outline-none" aria-label="Buka menu navigasi">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="square" d="M4 7h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory hairline-t hairline-b px-5 py-5">
+      <nav class="flex flex-col gap-4 text-sm font-medium text-navy">
+        <a href="#galeri" class="mobile-link py-1 border-b border-navy/10">Galeri Lookbook</a>
+        <a href="#pendekatan" class="mobile-link py-1 border-b border-navy/10">Pendekatan Kami</a>
+        <a href="#paket" class="mobile-link py-1 border-b border-navy/10">Daftar Harga</a>
+        <a href="#ketentuan" class="mobile-link py-1 border-b border-navy/10">Ketentuan Booking</a>
+        <a href="#booking" class="mobile-link py-1 text-maroon">Pesan Jadwal</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION EDITORIAL ASIMETRIS -->
+  <section id="beranda" class="pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-end">
+
+      <!-- Kolom Kiri: Tipografi Utama -->
+      <div class="lg:col-span-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-8 h-[1px] bg-maroon"></span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-maroon font-medium">
+              Photography Outdoor · Edisi Wisuda
+            </span>
+          </div>
+
+          <h1 class="font-serif text-[clamp(2.85rem,6vw,5.25rem)] leading-[0.98] tracking-[-0.02em] text-navy font-normal mb-7">
+            Merayakan Kelulusan di Bawah <em class="italic text-maroon">Cahaya Asli.</em>
+          </h1>
+
+          <p class="text-[15px] sm:text-base text-ink-muted leading-relaxed max-w-xl mb-10 font-light">
+            <strong>Daffa Photography</strong> menghadirkan fotografi wisuda outdoor bergaya editorial di area kampusmu—sendiri, bersama teman, pasangan, maupun keluarga tercinta. Tanpa pose kaku studio, penuh cerita jujur.
+          </p>
+
+          <!-- Tombol Aksi -->
+          <div class="flex flex-wrap items-center gap-6 sm:gap-8 mb-14">
+            <a href="#booking" class="inline-flex items-center gap-3 px-7 py-3.5 bg-maroon text-ivory text-[13px] font-medium tracking-wide hover:bg-maroon-light transition-colors rounded-xs">
+              Booking Sekarang
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="square" d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a href="#galeri" class="editorial-link text-[13px] font-medium text-navy tracking-wide pb-0.5">
+              Lihat Lookbook
+            </a>
+          </div>
+        </div>
+
+        <!-- Metadata Strip -->
+        <div class="grid grid-cols-3 gap-4 pt-6 hairline-t max-w-lg">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-muted mb-1">Harga Mulai</p>
+            <p class="font-serif text-lg sm:text-xl text-navy">Rp 125.000</p>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-muted mb-1">Pengiriman</p>
+            <p class="font-serif text-lg sm:text-xl text-navy">Google Drive</p>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink-muted mb-1">Instagram</p>
+            <p class="font-serif text-lg sm:text-xl text-maroon">@dxffaa.__</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Kolase Foto Editorial Bertumpuk -->
+      <div class="lg:col-span-5 relative mt-4 lg:mt-0">
+        <!-- Frame Utama: foto/image_0a262c.jpg -->
+        <figure class="relative w-full sm:w-[88%] lg:w-full ml-auto">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-navy rounded-xs border border-navy/15" data-fallback-text="foto/image_0a262c.jpg">
+            <img
+              src="foto/image_0a262c.jpg"
+              alt="Wisudawati kebaya navy gelap dengan buket bunga di lapangan rumput kampus"
+              class="w-full h-full object-cover object-top gallery-img"
+              onerror="this.parentElement.classList.add('img-fallback'); this.remove();"
+            >
+          </div>
+          <figcaption class="flex justify-between items-center mt-2.5 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+            <span>Frame 01 / Pelataran Rumput Kampus</span>
+            <span class="text-maroon">Solo Editorial</span>
+          </figcaption>
+        </figure>
+
+        <!-- Frame Sekunder Bertumpuk Halus: foto/image_0a26eb.jpg -->
+        <figure class="hidden sm:block absolute -left-8 lg:-left-16 bottom-12 w-44 lg:w-48 bg-ivory p-2 border border-navy/15">
+          <div class="aspect-[3/4] w-full overflow-hidden bg-maroon rounded-xs" data-fallback-text="foto/image_0a26eb.jpg">
+            <img
+              src="foto/image_0a26eb.jpg"
+              alt="Portrait dekat wisudawati kebaya dusty pink merapikan selempang"
+              class="w-full h-full object-cover object-top"
+              onerror="this.parentElement.classList.add('img-fallback'); this.remove();"
+            >
+          </div>
+          <figcaption class="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-ink-muted">
+            02 · Close Portrait
+          </figcaption>
+        </figure>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. GALERI LOOKBOOK DENGAN FILTER INTERAKTIF (7 FOTO) -->
+  <section id="galeri" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto hairline-t">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-maroon block mb-2">Lookbook Terpilih</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-navy font-normal">Arsip Momen &amp; Ekspresi</h2>
+      </div>
+
+      <!-- Tab Filter Minimalis Bergaris Bawah -->
+      <div id="gallery-filters" class="flex flex-wrap gap-6 sm:gap-8 text-[13px] font-medium border-b border-navy/15 pb-0.5">
+        <button data-filter="semua" class="filter-btn pb-2.5 text-navy border-b-2 border-maroon transition-colors">Semua (7)</button>
+        <button data-filter="solo" class="filter-btn pb-2.5 text-ink-muted hover:text-navy border-b-2 border-transparent transition-colors">Solo</button>
+        <button data-filter="pasangan" class="filter-btn pb-2.5 text-ink-muted hover:text-navy border-b-2 border-transparent transition-colors">Pasangan</button>
+        <button data-filter="keluarga" class="filter-btn pb-2.5 text-ink-muted hover:text-navy border-b-2 border-transparent transition-colors">Keluarga</button>
+      </div>
+    </div>
+
+    <!-- Grid Gallery (Dirender lewat JS agar sinkron dengan Lightbox) -->
+    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12"></div>
+  </section>
+
+  <!-- 4. SECTION PENDEKATAN ("KENAPA OUTDOOR?") — BIRU NAVY DOMINAN -->
+  <section id="pendekatan" class="bg-navy text-ivory py-24 sm:py-32 px-5 sm:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+
+      <!-- Kolom Kiri: Judul & Pengantar -->
+      <div class="lg:col-span-5">
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-maroon-soft block mb-4">Pendekatan Kami</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-[54px] leading-[1.06] font-normal mb-6">
+          Kenapa Memilih <em class="italic text-ivory/85">Daffa Photography?</em>
+        </h2>
+        <p class="text-ivory/75 text-[15px] leading-relaxed font-light max-w-md mb-8">
+          Setiap kampus punya sudut terbaiknya sendiri—hamparan rumput hijau, rindang pohon, dan arsitektur gedung yang menyimpan kenangan perjuanganmu hingga hari kelulusan.
+        </p>
+        <div class="pt-6 hairline-light-t inline-block">
+          <p class="font-serif italic text-xl text-ivory/90">
+            "Foto yang baik bukan sekadar tajam, tapi mampu menghidupkan kembali perasaan hari itu."
+          </p>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: 3 Prinsip Bernomor Maroon Terang -->
+      <div class="lg:col-span-7 flex flex-col">
+        <!-- Prinsip 01 -->
+        <div class="py-8 hairline-light-t flex flex-col sm:flex-row gap-4 sm:gap-10 items-start">
+          <span class="font-serif text-5xl sm:text-6xl text-maroon-soft leading-none shrink-0">01</span>
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl mb-2 font-normal text-ivory">Fleksibel Untuk Semua</h3>
+            <p class="text-ivory/70 text-[14.5px] leading-relaxed font-light">
+              Setiap paket kami bisa digunakan untuk foto <strong>sendiri, bersama teman, pasangan, maupun keluarga</strong> tanpa biaya tambahan kategori yang rumit.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prinsip 02 -->
+        <div class="py-8 hairline-light-t flex flex-col sm:flex-row gap-4 sm:gap-10 items-start">
+          <span class="font-serif text-5xl sm:text-6xl text-maroon-soft leading-none shrink-0">02</span>
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl mb-2 font-normal text-ivory">Arahkan Pose Tanpa Kaku</h3>
+            <p class="text-ivory/70 text-[14.5px] leading-relaxed font-light">
+              Dari gaya klasik berdiri di depan gedung, lempar topi toga yang ekspresif, hingga momen hangat duduk di rumput bersama orang tua—kami pandu dengan santai.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prinsip 03 -->
+        <div class="py-8 hairline-light-t hairline-light-b flex flex-col sm:flex-row gap-4 sm:gap-10 items-start">
+          <span class="font-serif text-5xl sm:text-6xl text-maroon-soft leading-none shrink-0">03</span>
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl mb-2 font-normal text-ivory">All File Via Google Drive</h3>
+            <p class="text-ivory/70 text-[14.5px] leading-relaxed font-light">
+              Selain foto pilihan yang sudah diedit rapi, kamu juga mendapatkan seluruh file dokumentasi melalui tautan Google Drive beresolusi tinggi yang aman disimpan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. DAFTAR HARGA & PAKET TERBARU -->
+  <section id="paket" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-maroon block mb-2">Daftar Harga Resmi</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-navy font-normal">Pilihan Paket Photography Outdoor</h2>
+      </div>
+      <p class="font-mono text-[11px] text-maroon uppercase tracking-wider font-medium">
+        Promo Spesial Wisuda · Slot Terbatas
+      </p>
+    </div>
+
+    <div class="hairline-t">
+      <!-- Paket 1: BASIC -->
+      <div class="py-9 hairline-b grid grid-cols-1 lg:grid-cols-12 gap-6 items-center hover:bg-ivory-dark/50 transition-colors px-3 -mx-3">
+        <div class="lg:col-span-4">
+          <span class="font-mono text-[10px] text-ink-muted uppercase tracking-widest block mb-1">Paket 01 · Ringkas &amp; Hemat</span>
+          <h3 class="font-serif text-4xl text-navy">BASIC</h3>
+        </div>
+        <div class="lg:col-span-5 text-[14px] text-ink-muted leading-relaxed">
+          <ul class="space-y-1.5">
+            <li class="flex items-center gap-2"><span class="text-maroon">•</span> Sesi Foto <strong>40 Menit</strong></li>
+            <li class="flex items-center gap-2"><span class="text-maroon">•</span> <strong>10 Editing</strong> Pilihan</li>
+            <li class="flex items-center gap-2"><span class="text-maroon">•</span> All File From G. Drive</li>
+            <li class="flex items-center gap-2"><span class="text-maroon">•</span> Bisa untuk Sendiri, Teman, Pasangan &amp; Keluarga</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+          <div class="lg:text-right">
+            <span class="font-mono text-xs text-ink-muted line-through block">Rp 150.000</span>
+            <span class="font-serif text-3xl text-navy font-semibold">Rp 125.000</span>
+          </div>
+          <button
+            data-package="BASIC — Rp 125.000 (40 Menit, 10 Editing)"
+            class="select-package-btn px-5 py-2.5 text-[11px] font-mono uppercase tracking-wider border border-navy text-navy hover:bg-navy hover:text-ivory transition-colors rounded-xs"
+          >
+            Pilih Paket
+          </button>
+        </div>
+      </div>
+
+      <!-- Paket 2: STANDARD (Paling Diminati) -->
+      <div class="py-10 hairline-b grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-ivory-dark/70 border-l-4 border-maroon px-5 -mx-3">
+        <div class="lg:col-span-4">
+          <span class="inline-block bg-maroon text-ivory font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 mb-2">Paling Diminati</span>
+          <h3 class="font-serif text-4xl text-navy">STANDARD</h3>
+        </div>
+        <div class="lg:col-span-5 text-[14px] text-ink leading-relaxed">
+          <ul class="space-y-1.5">
+            <li class="flex items-center gap-2"><span class="text-maroon font-bold">•</span> Sesi Foto <strong>60 Menit</strong></li>
+            <li class="flex items-center gap-2"><span class="text-maroon font-bold">•</span> <strong>15 Editing</strong> Pilihan</li>
+            <li class="flex items-center gap-2"><span class="text-maroon font-bold">•</span> All File From G. Drive</li>
+            <li class="flex items-center gap-2"><span class="text-maroon font-bold">•</span> Bisa untuk Sendiri, Teman, Pasangan &amp; Keluarga</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+          <div class="lg:text-right">
+            <span class="font-mono text-xs text-ink-muted line-through block">Rp 250.000</span>
+            <span class="font-serif text-3xl text-maroon font-semibold">Rp 220.000</span>
+          </div>
+          <button
+            data-package="STANDARD — Rp 220.000 (60 Menit, 15 Editing)"
+            class="select-package-btn px-5 py-2.5 text-[11px] font-mono uppercase tracking-wider bg-maroon text-ivory hover:bg-maroon-light transition-colors rounded-xs"
+          >
+            Pilih Paket
+          </button>
+        </div>
+      </div>
+
+      <!-- Paket 3: PREMIUM -->
+      <div class="py-9 hairline-b grid grid-cols-1 lg:grid-cols-12 gap-6 items-center hover:bg-ivory-dark/50 transition-colors px-3 -mx-3">
+        <div class="lg:col-span-4">
+          <span class="font-mono text-[10px] text-ink-muted uppercase tracking-widest block mb-1">Paket 03 · Dokumentasi Lengkap</span>
+          <h3 class="font-serif text-4xl text-navy">PREMIUM</h3>
+        </div>
+        <div class="lg:col-span-5 text-[14px] text-ink-muted leading-relaxed">
+          <ul class="space-y-1.5">
+            <li class="flex items-center gap-2"><span class="text-maroon">•</span> Sesi Foto <strong>90 Menit</strong></li>
+            <li class="flex items-center gap-2"><span class="text-maroon">•</span> <strong>30 Editing</strong> Pilihan</li>
+            <li class="flex items-center gap-2"><span class="text-maroon">•</span> All File From G. Drive</li>
+            <li class="flex items-center gap-2"><span class="text-maroon">•</span> Bisa untuk Sendiri, Teman, Pasangan &amp; Keluarga</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+          <div class="lg:text-right">
+            <span class="font-mono text-xs text-ink-muted line-through block">Rp 350.000</span>
+            <span class="font-serif text-3xl text-navy font-semibold">Rp 300.000</span>
+          </div>
+          <button
+            data-package="PREMIUM — Rp 300.000 (90 Menit, 30 Editing)"
+            class="select-package-btn px-5 py-2.5 text-[11px] font-mono uppercase tracking-wider border border-navy text-navy hover:bg-navy hover:text-ivory transition-colors rounded-xs"
+          >
+            Pilih Paket
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. KETENTUAN BOOKING & ALUR -->
+  <section id="ketentuan" class="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-ivory-dark/60 hairline-t hairline-b">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-4">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-maroon block mb-2">Harap Diperhatikan</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-navy font-normal mb-4">Ketentuan Booking</h2>
+          <p class="text-[14px] text-ink-muted leading-relaxed">
+            Agar setiap sesi foto berjalan lancar, tepat waktu, dan mendapatkan cahaya terbaik di hari wisudamu.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="p-7 bg-ivory border border-navy/15 border-t-2 border-t-navy">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-maroon font-medium block mb-3">Ketentuan 01</span>
+            <h3 class="font-serif text-2xl text-navy mb-2">Booking 2–4 Hari Sebelumnya</h3>
+            <p class="text-[14px] text-ink-muted leading-relaxed">
+              Pemesanan wajib dilakukan minimal <strong>2 sampai 4 hari sebelum jadwal</strong> pemotretan agar slot tim dan rute lokasi kampus dapat dipersiapkan dengan maksimal.
+            </p>
+          </div>
+
+          <div class="p-7 bg-ivory border border-navy/15 border-t-2 border-t-maroon">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-maroon font-medium block mb-3">Ketentuan 02</span>
+            <h3 class="font-serif text-2xl text-navy mb-2">Tepat Waktu &amp; Disiplin Sesi</h3>
+            <p class="text-[14px] text-ink-muted leading-relaxed">
+              Kami <strong>TIDAK menerima tambahan waktu</strong> jika terjadi keterlambatan dari pihak klien, karena jadwal sesi berikutnya sudah terikat dengan klien lain.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SECTION BOOKING & KONTAK (MAROON + FORM BERSIH) -->
+  <section id="booking" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 border border-navy/15 bg-ivory">
+
+      <!-- Sisi Kiri: Panel Merah Maroon -->
+      <div class="lg:col-span-5 bg-maroon text-ivory p-8 sm:p-12 flex flex-col justify-between">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-ivory/75 block mb-4">Ayo Booking Sekarang!!</span>
+          <h2 class="font-serif text-4xl sm:text-[42px] leading-[1.08] font-normal mb-6">
+            Amankan Slot Wisudamu di <em class="italic">Daffa Photography.</em>
+          </h2>
+          <p class="text-ivory/80 text-[14.5px] leading-relaxed font-light mb-10">
+            Isi formulir singkat di samping untuk menyiapkan format pesan WhatsApp otomatis, lalu kirim langsung ke Admin Utama atau Admin Cadangan kami.
+          </p>
+        </div>
+
+        <div class="space-y-5 pt-8 hairline-light-t text-[13.5px]">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ivory/60 mb-1">WA 1 · Admin Utama</p>
+            <a href="https://wa.me/6288277509335" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-ivory hover:underline">0882-7750-9335</a>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ivory/60 mb-1">WA 2 · Admin Cadangan</p>
+            <a href="https://wa.me/6288210680070" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-ivory hover:underline">0882-1068-0070</a>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ivory/60 mb-1">Instagram Resmi</p>
+            <a href="https://instagram.com/dxffaa.__" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-ivory hover:underline">@dxffaa.__</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan: Formulir Bersih -->
+      <div class="lg:col-span-7 p-8 sm:p-12">
+        <form id="booking-form" class="space-y-7">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+            <div>
+              <label for="nama" class="font-mono text-[10px] uppercase tracking-widest text-navy block mb-1">Nama Lengkap *</label>
+              <input type="text" id="nama" required placeholder="Contoh: Nadia Pratama" class="editorial-input text-[15px]">
+            </div>
+            <div>
+              <label for="kampus" class="font-mono text-[10px] uppercase tracking-widest text-navy block mb-1">Kampus / Lokasi Foto *</label>
+              <input type="text" id="kampus" required placeholder="Contoh: Area Rektorat / Taman Kampus" class="editorial-input text-[15px]">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+            <div>
+              <label for="paket-select" class="font-mono text-[10px] uppercase tracking-widest text-navy block mb-1">Pilihan Paket *</label>
+              <select id="paket-select" required class="editorial-input text-[15px] cursor-pointer">
+                <option value="BASIC — Rp 125.000 (40 Menit, 10 Editing)">BASIC — Rp 125.000 (40 Menit, 10 Editing)</option>
+                <option value="STANDARD — Rp 220.000 (60 Menit, 15 Editing)" selected>STANDARD — Rp 220.000 (60 Menit, 15 Editing)</option>
+                <option value="PREMIUM — Rp 300.000 (90 Menit, 30 Editing)">PREMIUM — Rp 300.000 (90 Menit, 30 Editing)</option>
+              </select>
+            </div>
+            <div>
+              <label for="tanggal" class="font-mono text-[10px] uppercase tracking-widest text-navy block mb-1">Tanggal Pemotretan *</label>
+              <input type="date" id="tanggal" required class="editorial-input text-[15px]">
+            </div>
+          </div>
+
+          <div>
+            <label for="catatan" class="font-mono text-[10px] uppercase tracking-widest text-navy block mb-1">Catatan Tambahan (Opsional)</label>
+            <input type="text" id="catatan" placeholder="Misal: Foto sendiri + keluarga 5 orang, jam 16.00" class="editorial-input text-[15px]">
+          </div>
+
+          <div class="pt-4">
+            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-navy text-ivory text-[13px] font-medium tracking-wide hover:bg-maroon transition-colors rounded-xs">
+              Siapkan Pesan Booking WhatsApp
+            </button>
+          </div>
+        </form>
+
+        <!-- Ringkasan Konfirmasi (Muncul setelah submit) -->
+        <div id="booking-summary" class="hidden mt-8 pt-8 hairline-t">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-maroon font-medium">Ringkasan Pesan Siap Kirim</span>
+            <button id="edit-booking-btn" class="text-[12px] text-ink-muted hover:text-navy underline">Ubah data</button>
+          </div>
+
+          <pre id="wa-message-preview" class="font-mono text-[12px] leading-relaxed bg-ivory-dark/80 p-4 border border-navy/15 text-navy whitespace-pre-wrap mb-5"></pre>
+
+          <div class="flex flex-wrap gap-3">
+            <a id="wa-link-1" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-maroon text-ivory text-[12px] font-mono uppercase tracking-wider hover:bg-maroon-light transition-colors rounded-xs inline-flex items-center gap-2">
+              Kirim ke WA 1 (088277509335)
+            </a>
+            <a id="wa-link-2" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-navy text-ivory text-[12px] font-mono uppercase tracking-wider hover:bg-navy-light transition-colors rounded-xs inline-flex items-center gap-2">
+              Kirim ke WA 2 (088210680070)
+            </a>
+            <button id="copy-wa-btn" class="px-5 py-2.5 border border-navy text-navy text-[12px] font-mono uppercase tracking-wider hover:bg-navy hover:text-ivory transition-colors rounded-xs">
+              Salin Teks
+            </button>
+          </div>
+          <p id="copy-feedback" class="hidden mt-2.5 font-mono text-[11px] text-maroon">✓ Pesan berhasil disalin ke clipboard.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8. FOOTER MINIMALIS BIRU NAVY GELAP -->
+  <footer class="bg-navy-deep text-ivory/80 py-14 px-5 sm:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-10">
+      <div>
+        <a href="#beranda" class="font-serif text-3xl text-ivory tracking-tight block mb-3">
+          Daffa Photography<span class="text-maroon-soft">.</span>
+        </a>
+        <p class="text-[13px] text-ivory/55 max-w-sm leading-relaxed">
+          Fotografi outdoor wisuda untuk sendiri, teman, pasangan, dan keluarga. Mengabadikan momen kelulusan dengan natural dan berkesan.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-8 text-[13px]">
+        <a href="#galeri" class="hover:text-ivory transition-colors">Galeri</a>
+        <a href="#pendekatan" class="hover:text-ivory transition-colors">Pendekatan</a>
+        <a href="#paket" class="hover:text-ivory transition-colors">Daftar Harga</a>
+        <a href="#ketentuan" class="hover:text-ivory transition-colors">Ketentuan</a>
+        <a href="https://instagram.com/dxffaa.__" target="_blank" rel="noopener noreferrer" class="hover:text-ivory transition-colors font-mono text-xs text-maroon-soft">IG: @dxffaa.__</a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-10 pt-6 hairline-light-t flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-ivory/45">
+      <span>© 2026 Daffa Photography. Hak Cipta Dilindungi.</span>
+      <span>WA: 088277509335 · 088210680070</span>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL GELAP (BIRU NAVY PEKAT) -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-navy-deep/95 text-ivory flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Tampilan penuh foto lookbook">
+    <button id="lb-close" class="absolute top-5 right-5 sm:top-8 sm:right-8 font-mono text-xs uppercase tracking-widest text-ivory/80 hover:text-maroon-soft flex items-center gap-2 p-2">
+      <span>Tutup</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+
+    <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+      <div class="lg:col-span-8 flex items-center justify-center">
+        <div class="w-full max-h-[75vh] overflow-hidden bg-navy border border-ivory/15">
+          <img id="lb-img" src="" alt="" class="w-full h-full max-h-[75vh] object-contain mx-auto">
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col justify-between gap-6">
+        <div>
+          <span id="lb-meta" class="font-mono text-[11px] uppercase tracking-widest text-maroon-soft block mb-2"></span>
+          <h3 id="lb-title" class="font-serif text-3xl text-ivory mb-3 font-normal"></h3>
+          <p id="lb-story" class="text-[14px] text-ivory/75 leading-relaxed font-light"></p>
+        </div>
+
+        <div class="pt-5 hairline-light-t flex items-center justify-between">
+          <span id="lb-counter" class="font-mono text-[11px] text-ivory/60"></span>
+          <div class="flex items-center gap-3">
+            <button id="lb-prev" class="px-3.5 py-2 border border-ivory/25 text-xs font-mono hover:border-maroon-soft hover:text-maroon-soft transition-colors" aria-label="Foto sebelumnya">← Prev</button>
+            <button id="lb-next" class="px-3.5 py-2 border border-ivory/25 text-xs font-mono hover:border-maroon-soft hover:text-maroon-soft transition-colors" aria-label="Foto berikutnya">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT INTERAKTIF -->
+  <script>
+    // Data Kurasi Galeri Lookbook: 7 Foto Asli di dalam folder foto/
+    const lookbookData = [
+      {
+        id: 1,
+        category: 'solo',
+        title: 'Kebaya Navy di Lapangan Kampus',
+        location: 'Halaman Rumput Kampus',
+        index: '01 / 07',
+        img: 'foto/image_0a262c.jpg',
+        story: 'Wisudawati berbalut kebaya navy gelap dengan buket bunga senada berdiri anggun di hamparan rumput hijau dengan latar gedung kampus yang lembut.'
+      },
+      {
+        id: 2,
+        category: 'solo',
+        title: 'Selebrasi Lempar Topi Toga',
+        location: 'Jalan Utama Kampus',
+        index: '02 / 07',
+        img: 'foto/image_0a26ca.png',
+        story: 'Momen spontan penuh tawa saat topi toga dilemparkan ke udara—menangkap rasa lega dan bangga setelah perjuangan panjang kuliah selesai.'
+      },
+      {
+        id: 3,
+        category: 'solo',
+        title: 'Detail Kebaya & Selempang',
+        location: 'Taman Rindang',
+        index: '03 / 07',
+        img: 'foto/image_0a26eb.jpg',
+        story: 'Potret dekat bernuansa lembut saat merapikan selempang wisuda di bawah pencahayaan alami yang menonjolkan detail kebaya dusty pink.'
+      },
+      {
+        id: 4,
+        category: 'keluarga',
+        title: 'Kehangatan Keluarga di Bawah Pohon',
+        location: 'Pelataran Pohon Kampus',
+        index: '04 / 07',
+        img: 'foto/image_0a2721.jpg',
+        story: 'Duduk santai bersama keluarga inti di atas rumput sambil menunjukkan ijazah—momen sederhana yang selalu terasa hangat untuk dikenang.'
+      },
+      {
+        id: 5,
+        category: 'solo',
+        title: 'Langkah Percaya Diri Selepas Sidang',
+        location: 'Pelataran Gedung Kampus',
+        index: '05 / 07',
+        img: 'foto/image_0a29cb.jpg',
+        story: 'Candid berjalan santai membawa map ijazah di depan arsitektur gedung kampus, menampilkan ekspresi senyum alami yang penuh semangat.'
+      },
+      {
+        id: 6,
+        category: 'keluarga',
+        title: 'Potret Keluarga Penuh Kebanggaan',
+        location: 'Lapangan Rumput Utama',
+        index: '06 / 07',
+        img: 'foto/image_0a2a09.jpg',
+        story: 'Komposisi berdiri bersama seluruh anggota keluarga dari sudut agak tinggi untuk merangkum kebahagiaan dalam satu bingkai utuh.'
+      },
+      {
+        id: 7,
+        category: 'pasangan',
+        title: 'Jalur Taman Bersama Pasangan',
+        location: 'Koridor Taman Kampus',
+        index: '07 / 07',
+        img: 'foto/image_0a2a2d.jpg',
+        story: 'Momen manis pasangan wisuda di jalur taman kampus dengan buket bunga dan nuansa candid yang romantis sekaligus santai.'
+      }
+    ];
+
+    let currentFilter = 'semua';
+    let currentLightboxList = [...lookbookData];
+    let currentLightboxIndex = 0;
+
+    // 1. Navbar Sticky Scroll Effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('bg-ivory/95', 'backdrop-blur-sm', 'border-navy/10');
+        navbar.classList.remove('border-transparent');
+      } else {
+        navbar.classList.remove('bg-ivory/95', 'backdrop-blur-sm', 'border-navy/10');
+        navbar.classList.add('border-transparent');
+      }
+    });
+
+    // Toggle Mobile Menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Render Galeri Lookbook
+    const galleryGrid = document.getElementById('gallery-grid');
+
+    function renderGallery(filter) {
+      currentFilter = filter;
+      const filtered = filter === 'semua'
+        ? lookbookData
+        : lookbookData.filter(item => item.category === filter);
+
+      currentLightboxList = filtered;
+
+      galleryGrid.innerHTML = filtered.map((item, idx) => `
+        <article class="gallery-item group cursor-pointer" data-idx="${idx}">
+          <div class="relative aspect-[4/5] w-full overflow-hidden bg-navy rounded-xs border border-navy/10 mb-3" data-fallback-text="${item.img}">
+            <img
+              src="${item.img}"
+              alt="${item.title}"
+              loading="lazy"
+              class="w-full h-full object-cover object-top gallery-img"
+              onerror="this.parentElement.classList.add('img-fallback'); this.remove();"
+            >
+            <span class="absolute top-3 left-3 bg-navy/85 text-ivory font-mono text-[9px] uppercase tracking-widest px-2 py-1">
+              ${item.category}
+            </span>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="font-serif text-xl text-navy group-hover:text-maroon transition-colors">${item.title}</h3>
+            <span class="font-mono text-[10px] text-ink-muted shrink-0">${item.index}</span>
+          </div>
+          <p class="font-mono text-[10px] text-ink-muted uppercase tracking-wider mt-1">
+            ${item.location}
+          </p>
+        </article>
+      `).join('');
+
+      galleryGrid.querySelectorAll('.gallery-item').forEach(el => {
+        el.addEventListener('click', () => {
+          openLightbox(parseInt(el.dataset.idx, 10));
+        });
+      });
+    }
+
+    // Event Filter Tab
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('text-navy', 'border-maroon');
+          b.classList.add('text-ink-muted', 'border-transparent');
+        });
+        btn.classList.add('text-navy', 'border-maroon');
+        btn.classList.remove('text-ink-muted', 'border-transparent');
+        renderGallery(btn.dataset.filter);
+      });
+    });
+
+    // 3. Lightbox Logic
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbMeta = document.getElementById('lb-meta');
+    const lbTitle = document.getElementById('lb-title');
+    const lbStory = document.getElementById('lb-story');
+    const lbCounter = document.getElementById('lb-counter');
+
+    function updateLightboxContent() {
+      const item = currentLightboxList[currentLightboxIndex];
+      if (!item) return;
+      lbImg.src = item.img;
+      lbImg.alt = item.title;
+      lbMeta.textContent = `${item.category.toUpperCase()} · ${item.location}`;
+      lbTitle.textContent = item.title;
+      lbStory.textContent = item.story;
+      lbCounter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxList.length}`;
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => {
+      currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxList.length) % currentLightboxList.length;
+      updateLightboxContent();
+    });
+    document.getElementById('lb-next').addEventListener('click', () => {
+      currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxList.length;
+      updateLightboxContent();
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+      if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+    });
+
+    // 4. Sinkronisasi Tombol "Pilih Paket" ke Form Booking
+    const paketSelect = document.getElementById('paket-select');
+    document.querySelectorAll('.select-package-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        paketSelect.value = btn.dataset.package;
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        paketSelect.focus();
+      });
+    });
+
+    // 5. Form Booking & WhatsApp Generator (WA 1 & WA 2)
+    const bookingForm = document.getElementById('booking-form');
+    const bookingSummary = document.getElementById('booking-summary');
+    const waPreview = document.getElementById('wa-message-preview');
+    const waLink1 = document.getElementById('wa-link-1');
+    const waLink2 = document.getElementById('wa-link-2');
+    const copyWaBtn = document.getElementById('copy-wa-btn');
+    const copyFeedback = document.getElementById('copy-feedback');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const kampus = document.getElementById('kampus').value.trim();
+      const paket = paketSelect.value;
+      const tanggal = document.getElementById('tanggal').value;
+      const catatan = document.getElementById('catatan').value.trim() || '-';
+
+      const formattedDate = tanggal
+        ? new Date(tanggal + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+        : tanggal;
+
+      const message =
+`Halo Daffa Photography, saya ingin booking sesi foto wisuda outdoor:
+
+• Nama: ${nama}
+• Paket: ${paket}
+• Tanggal: ${formattedDate}
+• Lokasi/Kampus: ${kampus}
+• Catatan: ${catatan}
+
+Mohon konfirmasi ketersediaan jadwalnya. Terima kasih!`;
+
+      waPreview.textContent = message;
+      const encoded = encodeURIComponent(message);
+      waLink1.href = `https://wa.me/6288277509335?text=${encoded}`;
+      waLink2.href = `https://wa.me/6288210680070?text=${encoded}`;
+
+      bookingSummary.classList.remove('hidden');
+      copyFeedback.classList.add('hidden');
+      bookingSummary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('edit-booking-btn').addEventListener('click', () => {
+      bookingSummary.classList.add('hidden');
+      document.getElementById('nama').focus();
+    });
+
+    copyWaBtn.addEventListener('click', () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = waPreview.textContent;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        copyFeedback.classList.remove('hidden');
+        setTimeout(() => copyFeedback.classList.add('hidden'), 3500);
+      } catch (err) {
+        copyFeedback.textContent = 'Silakan blok dan salin teks di atas secara manual.';
+        copyFeedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // Inisialisasi awal galeri
+    renderGallery('semua');
+  </script>
+</body>
+</html>
